@@ -1,0 +1,91 @@
+4948 B, frozen files match
+blue    1000/1000  100.00%  95% lower 99.7009%  simultaneous 99.4621%
+  failures: none
+  mean reads: 1
+  yaw -179.34609 179.43555
+  held_ms 1064.0 1072.0
+  spin_deg 89.20077 89.55738
+  tilt_deg 0.17572 1.23092
+  final_deg 90.0 90.0
+yellow  1000/1000  100.00%  95% lower 99.7009%  simultaneous 99.4621%
+  failures: none
+  mean reads: 3
+  yaw -179.78286 179.19149
+  held_ms 1064.0 1072.0
+  spin_deg 89.18485 89.61347
+  tilt_deg 0.27951 1.44059
+  final_deg 89.99004 90.00971
+red     1000/1000  100.00%  95% lower 99.7009%  simultaneous 99.4621%
+  failures: none
+  mean reads: 2
+  yaw -179.63876 179.86237
+  held_ms 1064.0 1072.0
+  spin_deg 89.18199 89.5846
+  tilt_deg 0.19727 1.25501
+  final_deg 90.0 90.0
+green   1000/1000  100.00%  95% lower 99.7009%  simultaneous 99.4621%
+  failures: none
+  mean reads: 2
+  yaw -179.93589 178.65154
+  held_ms 1068.0 1072.0
+  spin_deg 89.26773 89.50662
+  tilt_deg 0.21861 0.75546
+  final_deg 90.0 90.0
+orange  1000/1000  100.00%  95% lower 99.7009%  simultaneous 99.4621%
+  failures: none
+  mean reads: 2.001
+  yaw -179.7516 179.18624
+  held_ms 1064.0 1072.0
+  spin_deg 89.24056 89.42643
+  tilt_deg 0.43604 1.03194
+  final_deg 90.0 90.00907
+white   1000/1000  100.00%  95% lower 99.7009%  simultaneous 99.4621%
+  failures: none
+  mean reads: 2.078
+  yaw -179.84828 179.59447
+  held_ms 1064.0 1072.0
+  spin_deg 89.25013 89.43723
+  tilt_deg 0.26885 1.28517
+  final_deg 89.99034 90.0
+marker  1000/1000  100.00%  95% lower 99.7009%  simultaneous 99.4621%
+  failures: none
+  mean reads: 1
+  min_lift 164.24886 172.14783
+  xy_mm 1.25465 7.32868
+  height_mm 0.04091 0.04314
+  tilt_deg 0.0552 0.09289
+buds    999/1000  99.90%  95% lower 99.5265%  simultaneous 99.2486%
+  failures: 240551
+  mean reads: 1
+  min_lift 70.19925 73.17007
+  xy_mm 0.47049 5.08816
+  rotation_deg 0.0116 5.52272
+  contact_ms 36.0 68.0
+  min_deg -2.83301 -0.0067
+  max_deg 110.11652 111.3238
+  lid_deg 0.00072 0.00072
+plain   1000/1000  100.00%  95% lower 99.7009%  simultaneous 99.4621%
+  failures: none
+  mean reads: 5
+  xy_mm 0.073 2.275
+  height_err_mm 0.005 0.005
+  rotation_deg 0.07 1.859
+  min_peak_mm 61.75 63.05
+  shove_mm 0.0 0.0
+push    999/1000  99.90%  95% lower 99.5265%  simultaneous 99.2486%
+  failures: 240992
+  mean reads: 9.016
+  xy_mm 0.099 2.275
+  height_err_mm 0.005 0.005
+  rotation_deg 0.07 1.924
+  min_peak_mm 61.68 63.19
+  shove_mm 54.041 82.347
+late    998/1000  99.80%  95% lower 99.3718%  simultaneous 99.0643%
+  failures: 240683,240992
+  mean reads: 9.013
+  xy_mm 0.096 2.275
+  height_err_mm 0.005 0.005
+  rotation_deg 0.07 1.859
+  min_peak_mm 61.68 63.19
+  shove_mm 52.872 82.347
+All sample gates: True

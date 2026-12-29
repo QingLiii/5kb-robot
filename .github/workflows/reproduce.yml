@@ -1,0 +1,53 @@
+name: Reproduce a seed
+
+on:
+  workflow_dispatch:
+    inputs:
+      seed:
+        description: Non-negative episode seed
+        type: string
+        required: true
+        default: '42'
+      task:
+        description: Run all six conditions or one
+        type: choice
+        default: all
+        options: [all, cube, marker, buds, plain, push, late]
+
+permissions:
+  contents: read
+
+jobs:
+  simulate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      MUJOCO_GL: glfw
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: '0.10.1'
+      - name: Install software OpenGL and a virtual display
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libglx-mesa0 libglfw3 fonts-dejavu-core
+      - name: Simulate and record
+        env:
+          EPISODE_SEED: ${{ inputs.seed }}
+          CONDITION: ${{ inputs.task }}
+        run: |
+          args=(--seed="$EPISODE_SEED" --out runs/artifact)
+          if [[ "$CONDITION" != all ]]; then args+=(--task="$CONDITION"); fi
+          xvfb-run -a uv run --locked run.py "${args[@]}"
+      - name: Save scores and replay even on a failed trial
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: robot-replay
+          path: runs/artifact/
+          if-no-files-found: warn
+          retention-days: 7

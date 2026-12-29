@@ -1,0 +1,14 @@
+marker  1000/1000   100.00%   lower 99.7009%   simultaneous 99.5224%
+  misses none
+buds    1000/1000   100.00%   lower 99.7009%   simultaneous 99.5224%
+  misses none
+cube    1000/1000   100.00%   lower 99.7009%   simultaneous 99.5224%
+  misses none
+  faces blue 173/173, yellow 177/177, red 152/152, green 164/164, orange 185/185, white 149/149
+plain   1000/1000   100.00%   lower 99.7009%   simultaneous 99.5224%
+  misses none
+push    998/1000   99.80%   lower 99.3718%   simultaneous 99.1393%
+  misses 127599501830019,139884901990091
+late    1000/1000   100.00%   lower 99.7009%   simultaneous 99.5224%
+  misses none
+All sample gates: True

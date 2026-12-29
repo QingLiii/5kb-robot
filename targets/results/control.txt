@@ -1,0 +1,8 @@
+marker RGB center error mm p50 p95 max [0.234  1.1248 4.6446]
+marker correct image 100 / 100, wrong image 0 / 100
+buds RGB center error mm p50 p95 max [0.9969 1.9391 5.0013]
+buds correct image 100 / 100, wrong image 1 / 100
+push 130752 0 179.378 0.005
+push 210495 1 0.875 0.005
+late 130752 0 179.7 0.005
+late 210495 0 1.126 50.357

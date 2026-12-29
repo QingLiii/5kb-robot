@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.STL -text
+*.png -text
+*.jpg -text
+*.npy -text
+*.mp4 -text
+*.gif -text
+# Preserve the exact bytes checked by the frozen evaluator.
+targets/results/** -text
+targets/traces/** -text
+targets/holdout.md -text
+targets/protocol.md -text
+assets/** -text

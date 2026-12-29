@@ -1,0 +1,33 @@
+{
+  "task": "buds",
+  "seed": 240000,
+  "ticks": [
+    0
+  ],
+  "result": {
+    "seed": "240000",
+    "ok": "1",
+    "peak_mm": "71.21484",
+    "hits": "0",
+    "clips": "0",
+    "released": "1",
+    "safe": "1",
+    "stable": "1",
+    "min_lift": "70.87801",
+    "xy_mm": "1.63013",
+    "height_mm": "0.00944",
+    "rotation_deg": "0.15824",
+    "contact_ms": "56",
+    "early": "0",
+    "max_deg": "111.1048",
+    "min_deg": "-0.42729",
+    "lid_deg": "0.00072",
+    "frames": "1",
+    "x0": "19.35165",
+    "y0": "61.8422",
+    "x1": "19.35165",
+    "y1": "61.8422",
+    "error": ""
+  },
+  "sha256": "90cad7d04ae6826dc72ddf507fcf274f17a550717a9d72cebf930eca3f98410f"
+}

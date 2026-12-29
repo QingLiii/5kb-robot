@@ -1,0 +1,30 @@
+{
+  "task": "late",
+  "seed": 240683,
+  "ticks": [
+    0,
+    33,
+    42,
+    177,
+    186
+  ],
+  "result": {
+    "seed": "240683",
+    "ok": "0",
+    "target": "P",
+    "push_s": "3.608",
+    "shove_mm": "60.642",
+    "xy_mm": "233.038",
+    "height_err_mm": "0.005",
+    "rotation_deg": "59.943",
+    "min_peak_mm": "14.17",
+    "contacts": "0",
+    "clips": "0",
+    "released": "1",
+    "stable": "1",
+    "safe": "1",
+    "frames": "5",
+    "error": ""
+  },
+  "sha256": "b9292833a3083b2ffc0def4d6880b808d056d97f94378f57ca5729e8ff120aea"
+}

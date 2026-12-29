@@ -1,0 +1,35 @@
+{
+  "task": "push",
+  "seed": 240000,
+  "ticks": [
+    0,
+    33,
+    42,
+    57,
+    83,
+    92,
+    177,
+    186,
+    227,
+    236
+  ],
+  "result": {
+    "seed": "240000",
+    "ok": "1",
+    "target": "J",
+    "push_s": "0.312",
+    "shove_mm": "66.311",
+    "xy_mm": "0.582",
+    "height_err_mm": "0.005",
+    "rotation_deg": "0.409",
+    "min_peak_mm": "62.38",
+    "contacts": "0",
+    "clips": "0",
+    "released": "1",
+    "stable": "1",
+    "safe": "1",
+    "frames": "10",
+    "error": ""
+  },
+  "sha256": "7c041cf7bc7296eda53e8c7ff8b321437edcf48ab8b3ab19fb535fff0ce42a3f"
+}

@@ -1,0 +1,29 @@
+{
+  "task": "cube",
+  "seed": 240000,
+  "ticks": [
+    0,
+    251
+  ],
+  "result": {
+    "seed": "240000",
+    "ok": "1",
+    "peak_mm": "108.90307",
+    "hits": "0",
+    "clips": "0",
+    "released": "1",
+    "safe": "1",
+    "stable": "1",
+    "entry_deg": "-0.03264",
+    "face": "4",
+    "yaw": "48.53274",
+    "held_ms": "1068",
+    "spin_deg": "89.2866",
+    "tilt_deg": "0.66549",
+    "final_deg": "90.0",
+    "end_score": "0.23626",
+    "frames": "2",
+    "error": ""
+  },
+  "sha256": "ae12e507a75676210dd126aefe598700af0fcd43dac435cef85b4713e7697c22"
+}
