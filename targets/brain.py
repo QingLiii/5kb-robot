@@ -1,13 +1,11 @@
 from math import *;import cv2 as c,numpy as n;P=pi/2;A=n.array
 def T(I):
- p=max(c.findContours(c.inRange(I,(122,137,153),(151,170,186)),0,1)[0],key=c.contourArea)[:,0].astype('f');q=p[(p@A([[-1,1,1,-1],[-1,-1,1,1]])).argmax(0)];L=[]
- for a,b in zip(q,n.roll(q,-1,0)):x,y=b-a;w,z,i,j=c.fitLine(p[abs((p-a)@[y,-x])<3*hypot(x,y)],2,0,.01,.01).ravel();L.append([z,-w,w*j-z*i-.5*n.sign(x*w+y*z)])
- q=n.cross(n.roll(L,1,0),L);K=A([[2000,0,639.5],[0,2000,419.5],[0,0,1.]])
- _,r,t=c.solvePnP(A([[x,y,0.]for y in(-420,420)for x in(610,-610)]),(q[:,:2]/q[:,2:])[[0,1,3,2]],K,None);x,y,z=(K@c.Rodrigues(r)[0]).T
- return lambda h,b=50:c.warpPerspective(I,A([x,-y,K@t[:,0]+h*z-400*x+b*y]).T,(800,250),flags=16)
+ p=max(c.findContours(c.inRange(I,(122,137,153),(151,170,186)),0,1)[0],key=c.contourArea)[:,0].astype('f');q=p[(p@A([[-1,1,1,-1],[-1,-1,1,1]])).argmax(0)];m=q.mean(0);q+=.8*n.sign(q-m);K=A([[2e3,0,639.5],[0,2e3,419.5],[0,0,1]])
+ _,r,t=c.solvePnP(A([[x,y,0.]for y in(-420,420)for x in(610,-610)]),q[[0,1,3,2]],K,None);x,y,z=(K@c.Rodrigues(r)[0]).T
+ return lambda h,b=50:c.warpPerspective(I,A([x,-y,K@t[:,0]+h*z-400*x+b*y]).T,(800,250),None,16)
 def M(I,i):return c.inRange(I,*[((0,45,155),(75,145,255)),((0,127,65),(60,255,200)),((170,0,0),(255,90,115)),((170,95,0),(255,220,60))][i])
 def F(s,x,y,z,a,g,t):
- x-=200*s;y+=255;r=hypot(x,y);j=atan2(y,x)-asin(1.41652/r);r-=218*sin(t);h=z+218*cos(t)-123;l=285.029572;m=251.713759;u=acos((r*r+h*h-l*l-m*m)/(2*l*m));b=atan2(r,h)-atan2(m*sin(u),l+m*cos(u));d=u-1.483345
+ x-=200*s;y+=255;r=hypot(x,y);j=atan2(y,x)-asin(1.42/r);r-=218*sin(t);h=z+218*cos(t)-123;l=285;m=252;u=acos((r*r+h*h-l*l-m*m)/(2*l*m));b=atan2(r,h)-atan2(m*sin(u),l+m*cos(u));d=u-1.48
  g/=-1e3;return [j,b,d,0,P-b-d-t,a-j+P,g,g]
 def R(m):(x,y),(w,h),a=c.minAreaRect(c.findNonZero(m));return x,y,(radians(90*(w>h)-a)+P)%pi-P
 def U(m,k):v,u=n.where(m);x=u.mean();y=v.mean();return x,y,n.angle(((3-k)*(u-x+1j*(y-v))**k).sum())/k
@@ -16,7 +14,7 @@ def G(s):
  def D(x,y,a,*l):
   nonlocal p
   for k,z,g,*v in l:
-   Y,t=v+[y,0][len(v):];q=A([x,Y,z,a,g,t])
+   Y,t=v or[y,0];q=A([x,Y,z,a,g,t])
    for u in n.arange(1,k+1)/k:Q.append(F(s,*(p+(q-p)*u*u*(3-2*u))))
    p=q
  W=lambda k:D(H,-165,0,(k,68,37));yield F(s,*p)
