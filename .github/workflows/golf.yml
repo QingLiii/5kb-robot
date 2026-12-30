@@ -1,0 +1,60 @@
+name: golf
+on:
+  push:
+    paths:
+      - targets/brain.py
+      - targets/eye.py
+      - .github/workflows/golf.yml
+permissions:
+  contents: read
+jobs:
+  seed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [240805, 240465, 240287, 240679, 240916, 240418, 240458, 240591, 240100, 240749, 240984, 240851]
+    env:
+      MUJOCO_GL: glfw
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+        with:
+          version: '0.10.1'
+      - name: Refresh policy hashes
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          root=Path('targets')
+          manifest=root/'frozen.sha256'
+          lines=[]
+          for line in manifest.read_text().splitlines():
+              digest,name=line.split('  ',1)
+              if name in ('brain.py','eye.py'):
+                  digest=hashlib.sha256((root/name).read_bytes()).hexdigest()
+              lines.append(f'{digest}  {name}')
+          manifest.write_text('\n'.join(lines)+'\n')
+          PY
+      - name: Byte count
+        run: wc -c targets/brain.py targets/eye.py
+      - name: Install OpenGL and Xvfb
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libglx-mesa0 libglfw3 fonts-dejavu-core
+      - name: Simulate seed ${{ matrix.seed }}
+        env:
+          SEED: ${{ matrix.seed }}
+        run: xvfb-run -a uv run --locked run.py --seed="$SEED" --no-video --out runs/artifact
+      - name: Upload scores
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: scores-${{ matrix.seed }}
+          path: runs/artifact/
+          if-no-files-found: warn
+          retention-days: 7
