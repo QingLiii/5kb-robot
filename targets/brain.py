@@ -3,7 +3,7 @@ import cv2 as c,numpy as n
 P=pi/2
 A=n.array
 N=n.where
-def T(I):p=max(c.findContours(c.inRange(I,(122,137,153),(151,170,186)),0,1)[0],key=c.contourArea)[:,0].astype('f');q=p[(p@A([[-1,-1,1,1],[-1,1,-1,1]])).argmax(0)];m=q.mean(0);q+=.8*n.sign(q-m);K=A([[2e3,0,639.5],[0,2e3,419.5],[0,0,1]]);_,r,t=c.solvePnP(A([[x,y,.0]for x in(610,-610)for y in(-420,420)]),q,K,None);x,y,z=(K@c.Rodrigues(r)[0]).T;return lambda h,b=50:c.warpPerspective(I,A([x,-y,K@t[:,0]+h*z-400*x+b*y]).T,(800,250),None,16)
+def T(I):p=max(c.findContours(c.inRange(I,(122,137,153),(151,170,186)),0,1)[0],key=c.contourArea)[:,0].astype('f');q=p[(p@A([[-1,-1,1,1],[-1,1,-1,1]])).argmax(0)];m=q.mean(0);q+=.78*n.sign(q-m);K=A([[2e3,0,639.5],[0,2e3,419.5],[0,0,1]]);_,r,t=c.solvePnP(A([[x,y,.0]for x in(610,-610)for y in(-420,420)]),q,K,None);x,y,z=(K@c.Rodrigues(r)[0]).T;return lambda h,b=50:c.warpPerspective(I,A([x,-y,K@t[:,0]+h*z-400*x+b*y]).T,(800,250),None,16)
 def M(I,i):return c.inRange(I,*[((0,40,150),(50,99,250)),((0,99,65),(50,250,150)),((150,0,0),(250,60,70)),((0,100,0),(255,220,20))][i])
 def F(s,x,y,z,a,g,t):x-=200*s;y+=255;r=hypot(x,y);j=atan2(y,x)-asin(1.4165/r);r-=218*sin(t);h=z+218*cos(t)-123;l=285.03;m=251.71;u=acos((r*r+h*h-l*l-m*m)/(2*l*m));b=atan2(r,h)-atan2(m*sin(u),l+m*cos(u));d=u-1.4833;g/=-1e3;return[j,b,d,0,P-b-d-t,a-j+P,g,g]
 def R(m):(x,y),(w,h),a=c.minAreaRect(c.findNonZero(m));return x,y,(radians(90*(w>h)-a)+P)%pi-P
