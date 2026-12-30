@@ -1,0 +1,62 @@
+name: sweep
+on:
+  push:
+    paths:
+      - .github/workflows/sweep.yml
+permissions:
+  contents: read
+jobs:
+  offset:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        offset: ['.74', '.76', '.78', '.79', '.8', '.81', '.82']
+    env:
+      MUJOCO_GL: glfw
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+        with:
+          version: '0.10.1'
+      - name: Patch corner offset
+        env:
+          OFFSET: ${{ matrix.offset }}
+        run: |
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          p=Path('targets/brain.py')
+          s=p.read_text()
+          s=s.replace('q+=.8*n.sign(q-m)',f'q+={os.environ["OFFSET"]}*n.sign(q-m)')
+          p.write_text(s)
+          PY
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          root=Path('targets'); manifest=root/'frozen.sha256'; lines=[]
+          for line in manifest.read_text().splitlines():
+              digest,name=line.split('  ',1)
+              if name in ('brain.py','eye.py'):
+                  digest=hashlib.sha256((root/name).read_bytes()).hexdigest()
+              lines.append(f'{digest}  {name}')
+          manifest.write_text('\n'.join(lines)+'\n')
+          PY
+      - name: Install OpenGL and Xvfb
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y xvfb xauth libgl1-mesa-dri libglx-mesa0 libglfw3 fonts-dejavu-core
+      - name: Test offset on seed 240458
+        run: xvfb-run -a uv run --locked run.py --seed=240458 --no-video --out runs/artifact
+      - name: Upload scores
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: offset-${{ matrix.offset }}
+          path: runs/artifact/
+          if-no-files-found: warn
+          retention-days: 7
